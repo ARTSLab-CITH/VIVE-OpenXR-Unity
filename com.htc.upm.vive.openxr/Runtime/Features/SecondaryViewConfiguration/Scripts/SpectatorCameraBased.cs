@@ -583,6 +583,11 @@ namespace VIVE.OpenXR.SecondaryViewConfiguration
 
             SpectatorCamera = SpectatorCameraGameObject.AddComponent<Camera>();
             SpectatorCamera.stereoTargetEye = StereoTargetEyeMask.None;
+
+            // Match spectator camera to camera settings (enable passthrough)
+            SpectatorCamera.clearFlags = Camera.main ? Camera.main.clearFlags : CameraClearFlags.SolidColor;
+            SpectatorCamera.backgroundColor = Camera.main ? Camera.main.backgroundColor : Color.black;
+            
             MainCamera = GetMainCamera();
             if (MainCamera != null)
             {
